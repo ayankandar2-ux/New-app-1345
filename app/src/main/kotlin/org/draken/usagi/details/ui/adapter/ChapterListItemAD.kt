@@ -58,5 +58,6 @@ fun chapterListItemAD(
 		}
 		binding.imageViewBookmarked.isVisible = item.isBookmarked
 		binding.imageViewDownloaded.isVisible = item.isDownloaded
+		binding.textViewSize.text = item.sizeText
 	}
 }

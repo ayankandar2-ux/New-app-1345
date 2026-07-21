@@ -11,9 +11,28 @@ import kotlin.experimental.and
 data class ChapterListItem(
 	val chapter: MangaChapter,
 	val flags: Byte,
+	// No current source/extension exposes a chapter size via the core API (MangaChapter
+	// has no such field), so this is null unless a future source provides it. Deliberately
+	// NOT computed by fetching every page - see sizeText fallback below.
+	val sizeBytes: Long? = null,
 ) : ListModel {
 
 	private var cachedTitle: String? = null
+
+	val sizeText: String
+		get() = sizeBytes?.let { formatFileSize(it) } ?: "\uD83D\uDCE6 --"
+
+	private fun formatFileSize(bytes: Long): String {
+		val kb = bytes / 1024.0
+		val mb = kb / 1024.0
+		val gb = mb / 1024.0
+		val formatted = when {
+			gb >= 1.0 -> "%.1f GB".format(gb)
+			mb >= 1.0 -> "%.1f MB".format(mb)
+			else -> "%.1f KB".format(kb)
+		}
+		return "\uD83D\uDCE6 $formatted"
+	}
 
 	var description: String? = null
 		private set
