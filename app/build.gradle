@@ -16,7 +16,7 @@ android {
 	namespace = 'org.draken.usagi'
 
 	defaultConfig {
-		applicationId 'org.draken.usagi'
+		applicationId 'dev.ayankandar.zenithusagi'
 		minSdk = 21
 		targetSdk = 37
 		versionCode = 16
