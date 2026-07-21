@@ -35,6 +35,17 @@ android {
 		includeInApk = false
 		includeInBundle = false
 	}
+	signingConfigs {
+		release {
+			def keystorePath = System.getenv("KEYSTORE_PATH")
+			if (keystorePath != null) {
+				storeFile file(keystorePath)
+				storePassword System.getenv("STORE_PASSWORD")
+				keyAlias System.getenv("KEY_ALIAS")
+				keyPassword System.getenv("KEY_PASSWORD")
+			}
+		}
+	}
 	buildTypes {
 		debug {
 			applicationIdSuffix = '.debug'
@@ -43,6 +54,7 @@ android {
 			minifyEnabled true
 			shrinkResources true
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+			signingConfig signingConfigs.release
 		}
 	}
 	buildFeatures {
